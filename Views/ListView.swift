@@ -8,38 +8,47 @@
 import SwiftUI
 
 struct ListView: View {
+    //@State private var showFilters = false
+    @State private var selectedType: ArtType = .tous
+    
+    var filteredStreetArts: [StreetArt] {
+        if selectedType == .tous {
+            return streetArts
+        } else {
+            return streetArts.filter { $0.type == selectedType }
+        }
+    }
     var body: some View {
-        NavigationStack{
-            VStack(alignment: .leading) {
-//                Text("Liste des Street arts")
-//                    .font(.system(size:24))
-//                    .bold()
-//                    .padding(.horizontal)
-                List(streetArts, id: \.self) { StreetArt in
-                    HStack{
-                        NavigationLink(destination: DetailView(streetArt: StreetArt)) {
-                            AsyncImage(url: URL(string: StreetArt.image ))
-                                .scaledToFit()
-                                .frame(width: 60, height: 60)
-                                .clipShape(Circle())
-                            VStack(alignment: .leading){
-                                Text(StreetArt.name)
-                                HStack{
-                                    Image(systemName: "mappin.circle.fill")
-                                        .foregroundStyle(.secondText)
-                                    Text(StreetArt.city)
-                                        .foregroundStyle(.secondText)
+        ZStack(alignment: .topTrailing) {
+            NavigationStack {
+                VStack(alignment: .leading) {
+                    List(filteredStreetArts) { art in
+                        NavigationLink(destination: DetailView(streetArt: art)) {
+                            HStack{
+                                AsyncImage(url: URL(string: art.image ))
+                                    .scaledToFit()
+                                    .frame(width: 60, height: 60)
+                                    .clipShape(Circle())
+                                VStack(alignment: .leading){
+                                    Text(art.name)
+                                    HStack{
+                                        Image(systemName: "mappin.circle.fill")
+                                            .foregroundStyle(.secondText)
+                                        Text(art.city)
+                                            .foregroundStyle(.secondText)
+                                    }
                                 }
                             }
                         }
                     }
-                    .navigationTitle("Liste des Street arts")
                 }
+                .navigationTitle("Liste des Street arts")
             }
-            //        .padding()
+            ButtonMenuView(selectedType: $selectedType)
         }
     }
 }
 #Preview {
     ListView()
 }
+
