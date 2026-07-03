@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ListView: View {
-    //@State private var showFilters = false
+    @State private var selectedMode: ViewMode = .list
     @State private var selectedType: ArtType = .tous
     
     var filteredStreetArts: [StreetArt] {
@@ -22,6 +22,7 @@ struct ListView: View {
         ZStack(alignment: .topTrailing) {
             NavigationStack {
                 VStack(alignment: .leading) {
+                    ButtonMenuView(selectedType: $selectedType, selectedMode: $selectedMode)
                     List(filteredStreetArts) { art in
                         NavigationLink(destination: DetailView(streetArt: art)) {
                             HStack{
@@ -44,7 +45,7 @@ struct ListView: View {
                 }
                 .navigationTitle("Liste des Street arts")
             }
-            ButtonMenuView(selectedType: $selectedType)
+                
         }
     }
 }

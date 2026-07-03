@@ -49,3 +49,7 @@ var streetArts = [
     StreetArt(name: "Megabeille", image: "https://streetart.media/8/8e0eea43-e0b9-4f30-b9e8-ca5dfac2834e/orig.jpg", city: "Marseille", adress: "51 CV de l' Argile, 13010 Marseille, France", latitude: 43.27873, longitude: 5.41712, type: .invaders, condition: "Good", date: "19/06/23", auteur: "Noyps", description: "C’est en mai 2021 que cette création d’Artlambik voit le jour. Elle se situe au-dessus de l’autoroute, dans le quartier village de Menpenti, à deux pas du parc du 26e centenaire. Elle intervient dans un contexte post confinements et interpelle le spectateur sur une thématique contemporaine urgente : la sauvegarde de la biodiversité."),
     StreetArt(name: "Ruins to riches", image: "https://streetartcities.com/media/5/56793fc8-4005-4f70-a4c5-a6480a0df83d/orig.jpg", city: "Marseille", adress: "285 Rue Jobin, 13003 Marseille, France", latitude: 43.3107, longitude: 5.3924, type: .calligraphie, condition: "Good", date: "17/06/2023", auteur: "Nomad Clan", description: "The giant corner mural tells the story of Marseille, in particular the area of La Belle De Mai, painted on the old tobacco factory that was once an economic pillar supporting the local community, it is now a thriving creative hub named La Belle Friche, complete with art studios, skate park, theatre etc.")
 ]
+enum ViewMode {
+    case list
+    case map
+}
