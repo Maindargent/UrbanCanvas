@@ -11,35 +11,29 @@ struct ButtonMenuView: View {
     @Binding var selectedType: ArtType
     @Binding var selectedMode: ViewMode
     var body: some View {
-//        NavigationStack{
-            HStack {
-                //            Picker("carte", selection: $selectedMode){
-                //                ForEach(ViewMode.allCases) { Mode in
-                //                    Text(Mode.rawValue).tag(Mode)
-                //                }
-                //            }
-                Picker("Mode affichage", selection: $selectedMode) {
-                    Text("Liste").tag(ViewMode.list)
-                    Text("Carte").tag(ViewMode.map)
-                }
-                .pickerStyle(.segmented)
-                Spacer()
-                Menu{
-                    ForEach(ArtType.allCases, id: \.self) { type in
-                        Button(type.rawValue){
-                            selectedType = type
-                        }
+        //            ToolbarItemGroup(placement: .topBarTrailing) {
+        //                Picker("Mode affichage", selection: $selectedMode) {
+        //                    Text("Liste").tag(ViewMode.list)
+        //                    Text("Carte").tag(ViewMode.map)
+        //                }
+        //                .pickerStyle(.segmented)
+        HStack{
+            Menu{
+                ForEach(ArtType.allCases, id: \.self) { type in
+                    Button(type.rawValue){
+                        selectedType = type
                     }
-                } label: { Image(systemName:"line.3.horizontal.decrease.circle")
-                        .font(.title)
-                        .foregroundStyle(.black)
-                        .padding(.horizontal)
-                        .clipShape(Circle())
-                        .shadow(radius: 3)
                 }
+            } label: { Image(systemName:"line.3.horizontal.decrease.circle")
+                    .font(.title)
+                    .foregroundStyle(.black)
+                    .padding(.horizontal)
+                    .clipShape(Circle())
+                    .shadow(radius: 3)
             }
         }
     }
+}
 
     
 #Preview {
