@@ -9,12 +9,19 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Text("Liste des Street arts")
-                .font(.system(size:24))
-                .bold()
+        TabView {
+            ListView()
+                .tabItem {
+                    Label("Oeuvres", systemImage: "photo.artframe.circle")
+                        .environment(\.symbolVariants, .none)
+                }
+            AuthorView()
+                .tabItem {
+                    Label("Auteurs", systemImage: "person.circle")
+                        .environment(\.symbolVariants, .none)
+                }
         }
-        .padding()
+        .tint(.secondOrange)
     }
 }
 

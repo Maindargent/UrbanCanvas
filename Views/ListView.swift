@@ -28,12 +28,14 @@ struct ListView: View {
                             HStack{
                                 AsyncImage(url: URL(string: art.image )) { image in
                                     image
+                                        .resizable()
                                 } placeholder: {
                                     Image("placeHolderImage")
                                 }
-                                .scaledToFill()
-                                .frame(width: 60, height: 60)
-                                .clipShape(Circle())
+                                
+                                    .frame(width: 60, height: 60)
+                                    .clipShape(Circle())
+                                    .scaledToFit()
                                 VStack(alignment: .leading){
                                     Text(art.name)
                                     HStack{
@@ -81,14 +83,5 @@ struct ListView: View {
     ListView()
 }
 
-//TabView {
-//            ContentView()
-//                .tabItem {
-//                    Label("Menu", systemImage: "list.dash")
-//                }
-//
-//            AuthorView()
-//                .tabItem {
-//                    Label("Order", systemImage: "square.and.pencil")
-//                }
-//        }
+
+
