@@ -33,9 +33,9 @@ struct ListView: View {
                                     Image("placeHolderImage")
                                 }
                                 
-                                    .frame(width: 60, height: 60)
-                                    .clipShape(Circle())
-                                    .scaledToFit()
+                                .frame(width: 60, height: 60)
+                                .clipShape(Circle())
+                                .scaledToFit()
                                 VStack(alignment: .leading){
                                     Text(art.name)
                                     HStack{
@@ -53,26 +53,8 @@ struct ListView: View {
                     MapView(streetArts: filteredStreetArts)
                 }
             }
-            .toolbar{
-                ToolbarItem(placement: .topBarLeading) {
-                    Picker("affichage", selection: $selectedMode) {
-                        Text("Liste").tag(ViewMode.list)
-                        Text("Carte").tag(ViewMode.map)
-                    }
-                    .frame(width: 300)
-                    .pickerStyle(.segmented)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Menu {
-                        ForEach(ArtType.allCases, id: \.self) { type in
-                            Button(type.rawValue) {
-                                selectedType = type
-                            }
-                        }
-                    } label: {
-                        Image(systemName: "line.3.horizontal.decrease.circle")
-                    }
-                }
+            .toolbar {
+                ToolBarView(selectedMode: $selectedMode, selectedType: $selectedType)
             }
         }
     }
