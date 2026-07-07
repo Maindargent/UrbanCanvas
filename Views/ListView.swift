@@ -32,7 +32,6 @@ struct ListView: View {
                                 } placeholder: {
                                     Image("placeHolderImage")
                                 }
-                                
                                 .frame(width: 60, height: 60)
                                 .clipShape(Circle())
                                 .scaledToFit()
@@ -59,7 +58,6 @@ struct ListView: View {
         }
     }
 }
-
 
 #Preview {
     ListView()

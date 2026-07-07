@@ -68,6 +68,7 @@ struct DetailView: View {
             MiniMapView(streetArt: streetArt)
                 .frame(width: 358, height: 157)
                 .clipShape(RoundedRectangle(cornerRadius: 16))
+                .colorScheme(.dark)
                 .padding()
             Spacer()
         }
